@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkiCheeks™ | Лижні штани з принтом</title>
+  <meta name="description" content="Справжні утеплені лижні штани з принтом, який змусить чергу на підйомник озирнутися.">
+  <link rel="icon" href="assets/images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#product">Перейти до товару</a>
+
+  <section class="countdown" id="countdown" aria-label="Час до кінця акції" hidden>
+    <div class="countdown__title">
+      <strong>Знижки тануть</strong>
+      <span>До кінця акції:</span>
+    </div>
+    <div class="countdown__clock" role="timer">
+      <div data-unit="days"><b>00</b><span>днів</span></div>
+      <div data-unit="hours"><b>00</b><span>годин</span></div>
+      <div data-unit="mins"><b>00</b><span>хвилин</span></div>
+      <div data-unit="secs"><b>00</b><span>секунд</span></div>
+    </div>
+    <button class="countdown__close" type="button" aria-label="Закрити">×</button>
+  </section>
+
+  <header class="header">
+    <nav class="header__nav" aria-label="Головне меню">
+      <a href="#product">Головна</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <a class="header__logo" href="#product"><img src="assets/images/logo.png" width="125" height="120" alt="SkiCheeks"></a>
+    <button class="header__cart" type="button" data-open-cart aria-label="Відкрити кошик">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h4l4 15h14l4-11H8.5"/><circle cx="13" cy="26" r="2"/><circle cx="23" cy="26" r="2"/></svg>
+      <span class="header__count" id="cart-count" hidden>0</span>
+    </button>
+  </header>
+
+  <div class="marquee" id="marquee"><div class="marquee__track"></div></div>
+
+  <main>
+    <section class="product wrap" id="product">
+      <div class="gallery" id="gallery" aria-label="Фото товару">
+        <div class="gallery__main"><img id="gallery-main" src="assets/images/IMG_9007.JPG" width="1206" height="1206" alt="Лижні штани з рожевим принтом, вигляд ззаду"></div>
+        <div class="gallery__bar">
+          <button type="button" data-step="-1" aria-label="Попереднє фото">‹</button>
+          <span class="gallery__counter" id="gallery-counter">1/14</span>
+          <div class="gallery__thumbs" id="gallery-thumbs"></div>
+          <button type="button" data-step="1" aria-label="Наступне фото">›</button>
+        </div>
+      </div>
+
+      <div class="info">
+        <p class="badge">Гаряча новинка | Замовляй зараз</p>
+        <h1>Лижні штани <span data-brand>SkiCheeks™</span></h1>
+        <div class="rating" id="rating"></div>
+        <div class="stock" id="stock"></div>
+
+        <p class="divider"><span>Хто з тобою на підйомнику?</span></p>
+        <form id="buy">
+          <div class="bundles" id="bundles" role="radiogroup" aria-label="Набір"></div>
+          <button class="btn btn--wide" type="submit">Додати в кошик</button>
+        </form>
+
+        <p class="note"><button type="button" class="link" id="show-sizes">Таблиця розмірів</button> · Обмін і повернення протягом 14 днів</p>
+        <p class="shipping" data-shipping></p>
+        <blockquote class="quote" id="quote"></blockquote>
+      </div>
+    </section>
+
+    <section class="split wrap">
+      <div class="split__media split__media--tall"><img src="assets/images/IMG_9018.JPG" loading="lazy" alt="Штани з рожевим принтом на тлі засніжених гір"></div>
+      <div class="split__text">
+        <h2>Штани справжні. Сідниці намальовані.</h2>
+        <p>Вологозахист, утеплення, шльовки для ременя, кишені на блискавках. Звичайні лижні штани в усьому, крім одного: принт починається саме там, де закінчується куртка. Тож із сусіднього крісла здається, що ти програв парі. Три кольори. Безкоштовна доставка.</p>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews__head wrap">
+        <div>
+          <h2 id="reviews-title">Озираються всі</h2>
+          <p class="reviews__summary" id="reviews-summary"></p>
+        </div>
+        <div class="reviews__arrows">
+          <button type="button" data-review-step="-1" aria-label="Попередні відгуки">‹</button>
+          <button type="button" data-review-step="1" aria-label="Наступні відгуки">›</button>
+        </div>
+      </div>
+      <div class="reviews__track" id="reviews-track" tabindex="0" aria-label="Стрічка відгуків"></div>
+    </section>
+
+    <section class="split split--reverse wrap">
+      <div class="split__media"><img src="assets/images/IMG_9015.JPG" loading="lazy" alt="Три кольори штанів на стійці в магазині"></div>
+      <div class="split__text">
+        <h2 class="caps">Що це насправді</h2>
+        <p><strong>Так, це справжні лижні штани.</strong> Водонепроникний верх, тепла підкладка, шльовки, дві задні кишені на блискавках, розміри S–XXL. Зблизька видно, що це принт. З підйомника зовсім не видно. Нічого насправді не оголено: надворі −10 °C, ми ж не звірі.</p>
+      </div>
+    </section>
+
+    <section class="compare wrap">
+      <div class="compare__text">
+        <h2 class="caps">Це не просто лижні штани.</h2>
+        <p>Порівняй сам:</p>
+      </div>
+      <table class="compare__table">
+        <thead><tr><td></td><th scope="col" data-brand>SkiCheeks™</th><th scope="col">Звичайні</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Черга на підйомник замовкає</th><td class="yes">✓</td><td class="no">✕</td></tr>
+          <tr><th scope="row">Видно із сусіднього крісла</th><td class="yes">✓</td><td class="no">✕</td></tr>
+          <tr><th scope="row">Куртка нарешті має що приховувати</th><td class="yes">✓</td><td class="no">✕</td></tr>
+          <tr><th scope="row">Захист від води й вітру</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Справжні кишені на блискавках</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="split wrap">
+      <div class="split__media"><img src="assets/images/IMG_9019.JPG" loading="lazy" alt="Три пари штанів різних кольорів на дерев'яному столі"></div>
+      <div class="split__text">
+        <h2 class="caps">Обирай свій сором</h2>
+        <p><strong>Гарячий рожевий</strong>: видно з вершини.<br><strong>Неоновий лайм</strong>: видно з космосу.<br><strong>Зірки та смуги</strong>: видно з вершини, а внизу ще й віддають честь.</p>
+        <p>У наборах кольори можна змішувати. Для кожної пари окремо обираєш колір і розмір, тож компанія матиме спільний стиль без однакових штанів.</p>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq">
+      <h2 class="caps">Питання? Логічно.</h2>
+      <details><summary>Це справжній виріз чи принт?</summary><p>Принт, на всі сто. Нічого не оголено, і це добре, бо надворі мороз. Малюнок нанесено просто на тканину штанів, тож під ним так само тепло й сухо.</p></details>
+      <details><summary>Куртка його закриє?</summary><p>У цьому й фокус. Принт розміщено низько, тож звичайна лижна куртка закінчується якраз над ним. Стоїш у черзі: маленький сюрприз. Нахиляєшся застебнути черевик: повноцінна подія.</p></details>
+      <details><summary>Як обрати розмір?</summary><p>Крій унісекс, розміри S–XXL, талія регулюється. Спершу орієнтуйся на вагу, потім на зріст. Якщо ти між двома розмірами, бери більший: залишиться місце для термобілизни.</p></details>
+      <details><summary>Вони справді теплі й не промокають?</summary><p>Так. Верх захищає від води й вітру, підкладка утеплена, а внизу холош є внутрішні снігозахисні манжети. Можна кататися лише в них, без інших штанів.</p></details>
+      <details><summary>Можна взяти різні кольори для компанії?</summary><p>Навіть потрібно. Обирай набір «Сусід по кріслу» або «Повне крісло» та вказуй колір і розмір для кожної пари.</p></details>
+      <details id="faq-shipping"><summary>Скільки триває доставка?</summary><p data-shipping></p></details>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <ul class="footer__contacts" id="contacts-list"></ul>
+    <ul class="footer__pay" id="payments" aria-label="Способи оплати"></ul>
+    <p>© 2026, <span data-brand>SkiCheeks™</span> · <a href="#faq-shipping">Доставка</a></p>
+  </footer>
+
+  <div class="sticky" id="sticky" aria-hidden="true" inert>
+    <div>
+      <strong>Лижні штани <span data-brand>SkiCheeks™</span></strong>
+      <p id="sticky-price"></p>
+    </div>
+    <button class="btn" type="button" id="sticky-add">Додати в кошик</button>
+  </div>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart__head"><h2 id="cart-title">Кошик</h2><button type="button" data-close-cart aria-label="Закрити кошик">×</button></div>
+    <div class="cart__items" id="cart-items"></div>
+    <div class="cart__foot">
+      <p class="cart__total"><span>Разом</span><strong id="cart-total"></strong></p>
+      <button class="btn btn--wide" type="button" id="checkout">Оформити замовлення</button>
+      <p class="cart__msg" id="cart-msg" role="status"></p>
+    </div>
+  </dialog>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/reviews.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
