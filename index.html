@@ -140,9 +140,10 @@
   </main>
 
   <footer class="footer" id="contacts">
+    <p data-seller></p>
     <ul class="footer__contacts" id="contacts-list"></ul>
     <ul class="footer__pay" id="payments" aria-label="Способи оплати"></ul>
-    <p>© 2026, <span data-brand>SkiCheeks™</span> · <a href="#faq-shipping">Доставка</a></p>
+    <p>© 2026, <span data-brand>SkiCheeks™</span> · <a href="#faq-shipping">Доставка</a> · <a href="privacy.html">Політика конфіденційності</a></p>
   </footer>
 
   <div class="sticky" id="sticky" aria-hidden="true" inert>
@@ -159,8 +160,32 @@
     <div class="cart__foot">
       <p class="cart__total"><span>Разом</span><strong id="cart-total"></strong></p>
       <button class="btn btn--wide" type="button" id="checkout">Оформити замовлення</button>
-      <p class="cart__msg" id="cart-msg" role="status"></p>
     </div>
+  </dialog>
+
+  <dialog class="order" id="order" aria-labelledby="order-title">
+    <form id="order-form" novalidate autocomplete="on">
+      <div class="cart__head"><h2 id="order-title">Оформлення замовлення</h2><button type="button" data-close-order aria-label="Закрити форму">×</button></div>
+      <div class="order__body">
+        <p class="order__test">Тестова форма: дані нікуди не надсилаються, замовлення не створюється.</p>
+        <div class="order__two">
+          <label>Ім'я<input name="name" autocomplete="given-name" maxlength="60" required></label>
+          <label>Прізвище<input name="surname" autocomplete="family-name" maxlength="60" required></label>
+        </div>
+        <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX" maxlength="20" required></label>
+        <div class="order__two">
+          <label>Місто<input name="city" autocomplete="address-level2" maxlength="80" required></label>
+          <label>Відділення або поштомат<input name="branch" maxlength="80" required></label>
+        </div>
+        <label>Коментар, якщо потрібно<textarea name="comment" rows="2" maxlength="300"></textarea></label>
+        <label class="order__consent"><input type="checkbox" name="consent" required><span>Погоджуюся на обробку моїх персональних даних для оформлення й доставки замовлення на умовах <a href="privacy.html" target="_blank">Політики конфіденційності</a></span></label>
+        <p class="order__error" id="order-error" role="alert"></p>
+      </div>
+      <div class="cart__foot">
+        <p class="cart__total"><span>Разом</span><strong id="order-total"></strong></p>
+        <button class="btn btn--wide" type="submit">Підтвердити</button>
+      </div>
+    </form>
   </dialog>
 
   <script src="assets/js/config.js"></script>

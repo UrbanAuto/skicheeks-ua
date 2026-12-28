@@ -146,7 +146,6 @@
     $("#cart-count").hidden = !count;
     $("#cart-total").textContent = money(cart.reduce((a, i) => a + i.qty * bundleOf(i.bundle).price, 0));
     $("#checkout").disabled = !count;
-    $("#cart-msg").textContent = "";
     $("#cart-items").innerHTML = count ? cart.map((i, n) => {
       const b = bundleOf(i.bundle);
       return `<div class="line"><img src="${colorOf(i.pairs[0].color).image}" alt=""><div><b>${b.name}</b><small>${i.pairs.map((p) => `${colorOf(p.color).name}, ${p.size}`).join("<br>")}</small><div class="line__qty"><button type="button" data-qty="-1" data-n="${n}" aria-label="Менше">−</button><span>${i.qty}</span><button type="button" data-qty="1" data-n="${n}" aria-label="Більше">+</button></div></div><strong>${money(b.price * i.qty)}</strong></div>`;
@@ -173,9 +172,34 @@
     if (cart[n].qty < 1) cart.splice(n, 1);
     renderCart();
   });
+
+  /* Форма замовлення. Тестовий режим: перевіряє поля й закривається.
+     Введене не надсилається, не зберігається і стирається після закриття. */
+  const order = $("#order");
+  const form = $("#order-form");
+  const error = $("#order-error");
   $("#checkout").addEventListener("click", () => {
-    if (S.checkoutUrl) location.href = S.checkoutUrl;
-    else $("#cart-msg").textContent = "Оформлення ще не підключено, замовлення не надіслано.";
+    dialog.close();
+    $("#order-total").textContent = $("#cart-total").textContent;
+    order.showModal();
+    form.elements.name.focus();
+  });
+  const wipe = () => {
+    form.reset();
+    error.textContent = "";
+    $$("[aria-invalid]", form).forEach((f) => f.removeAttribute("aria-invalid"));
+  };
+  const closeOrder = () => { wipe(); order.close(); };
+  $("[data-close-order]").addEventListener("click", closeOrder);
+  order.addEventListener("close", wipe);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const phoneOk = /^(\+?38)?0\d{9}$/.test(form.elements.phone.value.replace(/[\s()-]/g, ""));
+    const bad = [...form.elements].filter((f) => f.required && (f.type === "checkbox" ? !f.checked : !f.value.trim() || (f.name === "phone" && !phoneOk)));
+    [...form.elements].forEach((f) => f.name && f.setAttribute("aria-invalid", bad.includes(f)));
+    if (!bad.length) return closeOrder();
+    error.textContent = bad[0].type === "checkbox" ? "Потрібна згода на обробку персональних даних." : bad[0].name === "phone" ? "Перевірте номер телефону, наприклад +380 67 123 45 67." : "Заповніть виділені поля.";
+    bad[0].focus();
   });
   renderCart();
 
@@ -191,6 +215,7 @@
   /* Підвал */
   const c = S.contacts;
   const links = [c.phone && [`tel:${c.phone.replace(/[^+\d]/g, "")}`, c.phone], c.email && [`mailto:${c.email}`, c.email], c.instagram && [c.instagram, "Instagram"]].filter(Boolean);
+  $("[data-seller]").textContent = [S.seller.name, S.seller.code, S.seller.address].filter(Boolean).join(", ");
   $("#contacts-list").innerHTML = links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("") || (S.demo ? `<li>Контакти: додайте телефон і пошту в config.js</li>` : "");
   $("#payments").innerHTML = S.payments.map((p) => `<li>${esc(p)}</li>`).join("");
 })();
